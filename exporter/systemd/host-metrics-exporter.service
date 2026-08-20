@@ -1,0 +1,12 @@
+[Unit]
+Description=Host metrics exporter (ZFS/SMART/photo-backup) for Alloy scrape
+After=network.target zfs.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /usr/local/sbin/host-metrics-exporter.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

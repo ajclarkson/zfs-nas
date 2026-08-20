@@ -1,0 +1,8 @@
+[Unit]
+Description=Sync photo-archive RAW/DNG to Backblaze B2
+Wants=network-online.target
+After=network-online.target zfs.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/zfs-b2-backup.sh photo-archive tank/shares/photo-archive ajclarkson-photo-archive-backblaze:ajclarkson-photo-archive /var/lib/photo-backup/status.json /etc/rclone/photo-backup.filter

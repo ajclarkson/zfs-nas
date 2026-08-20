@@ -1,0 +1,2 @@
+ACTION=="add", SUBSYSTEM=="block", KERNEL=="sd[a-z]", ENV{ID_SERIAL_SHORT}=="ZDHAY4G6", RUN+="/sbin/hdparm -B 254 -S 0 /dev/%k"
+ACTION=="add", SUBSYSTEM=="block", KERNEL=="sd[a-z]", ENV{ID_SERIAL_SHORT}=="ZDHAY6Q0", RUN+="/sbin/hdparm -B 254 -S 0 /dev/%k"

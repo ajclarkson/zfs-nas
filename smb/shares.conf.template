@@ -1,0 +1,39 @@
+[photo-archive]
+   comment = Photo Archive
+   path = /tank/shares/photo-archive
+   browseable = yes
+   read only = no
+   guest ok = no
+   valid users = ajclarkson
+   create mask = 0644
+   directory mask = 0755
+   vfs objects = fruit streams_xattr
+   fruit:metadata = stream
+   fruit:model = MacSamba
+
+[cold-storage]
+   comment = Cold Storage
+   path = /tank/shares/cold-storage
+   browseable = yes
+   read only = no
+   guest ok = no
+   valid users = ajclarkson
+   create mask = 0644
+   directory mask = 0755
+   vfs objects = fruit streams_xattr
+   fruit:metadata = stream
+   fruit:model = MacSamba
+
+[backups]
+   comment = Backups
+   path = /tank/shares/backups
+   browseable = yes
+   read only = no
+   guest ok = no
+   valid users = ajclarkson
+   create mask = 0644
+   directory mask = 0755
+   vfs objects = fruit streams_xattr
+   fruit:metadata = stream
+   fruit:model = MacSamba
+

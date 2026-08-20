@@ -1,0 +1,8 @@
+[Unit]
+Description=Sync cold-storage to Backblaze B2
+Wants=network-online.target
+After=network-online.target zfs.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/zfs-b2-backup.sh cold-storage tank/shares/cold-storage ajclarkson-cold-storage-backblaze:ajclarkson-cold-storage /var/lib/cold-backup/status.json
