@@ -1,8 +1,7 @@
 # Rebuilding clyde's NAS role from scratch
 
-This is the concise step-by-step version. For the full history, rationale, and bugs hit
-along the way, see `PLAN.md` in the `zfs-nfs` working directory (not this repo) —
-that's the design log this repo's "final state" was extracted from.
+This is the step-by-step sequence. For the reasoning behind each decision and the real
+bugs hit along the way, see `docs/DESIGN.md`.
 
 **Nothing in this repo creates or destroys the ZFS pool.** That step is manual and
 deliberately not scripted — see step 2.
@@ -69,7 +68,7 @@ Add two B2 remotes matching what `backup/systemd/*.service` expect:
 - `ajclarkson-cold-storage-backblaze` → bucket `ajclarkson-cold-storage`
 
 Both buckets: SSE-B2 server-side encryption enabled, "keep prior versions" lifecycle
-rule (see PLAN.md for the exact retention reasoning). Config lives at
+rule (see `docs/DESIGN.md` for the exact retention reasoning). Config lives at
 `~/.config/rclone/rclone.conf` — this file (with credentials) is **not** part of this
 repo and needs recreating by hand.
 
@@ -110,5 +109,5 @@ that repo, not this one, and should already be live if the cluster itself wasn't
 
 ## 8. Arq (Mac side, not on clyde)
 
-Point Arq at `smb://clyde/backups`. `~/Library` excluded from the source set. See
-PLAN.md for the full reasoning on scope and retention.
+Point Arq at `smb://clyde/backups`. `~/Library` excluded from the source set — see
+`docs/DESIGN.md` for why this share has no B2 leg.

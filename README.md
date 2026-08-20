@@ -9,14 +9,16 @@ service/timer units, the metrics exporter, and config templates. It deliberately
 **not** automate ZFS pool creation/destruction, and holds no credentials (rclone/B2
 config is set up manually — see `docs/REBUILD.md`).
 
-For the full build history, the bugs hit along the way, and the reasoning behind design
-decisions, see `PLAN.md` in the `zfs-nfs` working directory — this repo is the distilled
-"how to get back to this state" companion to that log, not a replacement for it.
+See `docs/DESIGN.md` for the reasoning behind every non-obvious decision (why single-bay
+enclosures, why SMB not NFS, why each dataset gets the backup posture it has) and the
+real bugs hit building this, and `docs/REBUILD.md` for the step-by-step rebuild sequence.
 
 ## Layout
 
 - `scripts/install-deps.sh` — idempotent package install (zfsutils-linux, samba,
   smartmontools, hdparm, rclone, rsync)
+- `docs/DESIGN.md` — decisions and why, plus gotchas worth knowing before touching a
+  given part of the system again
 - `docs/REBUILD.md` — full step-by-step rebuild sequence
 - `smb/shares.conf.template` — the three share stanzas (`photo-archive`, `cold-storage`,
   `backups`) to merge into `/etc/samba/smb.conf`
